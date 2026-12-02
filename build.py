@@ -154,7 +154,7 @@ APPS = [
             "Bank statement import (CSV / OFX)",
             "Bill tracker so nothing slips past a due date",
         ],
-        price="$29.99", audience="Anyone budgeting",
+        price="$29.99", price_note='one-time <span class="nowrap">(plus VAT in the UK &amp; EU)</span>', audience="Anyone budgeting",
         primary=("Buy now \u2014 $29.99", go("budget-tracker")),
         secondary=None,
         demo="https://cleartrackapps.com/budget-tracker-demo/",
