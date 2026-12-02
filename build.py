@@ -158,6 +158,8 @@ APPS = [
         primary=("Buy now \u2014 $29.99", go("budget-tracker")),
         secondary=None,
         demo="https://cleartrackapps.com/budget-tracker-demo/",
+        page="./budget/",
+        page_label="See the full Budget Tracker page",
         tag="Money",
     ),
     dict(
