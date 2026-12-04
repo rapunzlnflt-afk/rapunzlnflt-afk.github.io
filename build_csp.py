@@ -301,7 +301,7 @@ PAGE = f'''<!DOCTYPE html>
       <ul class="looks">
         <li>
           <div class="look">
-            <span class="look-img top"><img src="../assets/csp-cost-items.png" width="780" height="584" alt="Cost Items list in a sample plan: surgeon fee $6,800.00, anesthesia $950.00 and facility fee $1,200.00." loading="lazy" decoding="async"></span>
+            <span class="look-img top"><img src="../assets/csp-cost-items.png" width="780" height="584" alt="Cost Items list in a sample plan: Surgeon Fee $6,800.00, Anesthesia $950.00 and Facility Fee $1,200.00." loading="lazy" decoding="async"></span>
             <span class="look-body">
               <span class="look-title">Every cost, itemized</span>
               <span class="look-copy" style="display:block">Add the surgeon fee, anesthesia, facility, travel and more, then sync the total to your goal.</span>
