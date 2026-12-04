@@ -62,7 +62,7 @@ def footer(prefix, fine, extra=""):
         <p class="foot-h">Apps</p>
         <a href="{p}pawfolio/">Pawfolio</a>
         <a href="{p}medrecords/">MedRecords</a>
-        <a href="{p}#apps">All five apps</a>
+        <a href="{p}#apps">All six apps</a>
       </div>
       <div class="foot-col">
         <p class="foot-h">Free printables</p>

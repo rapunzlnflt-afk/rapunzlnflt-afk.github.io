@@ -396,7 +396,7 @@ HTML = f'''<!DOCTYPE html>
 <meta property="og:image" content="https://cleartrackapps.com/assets/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CleartrackApps \u2014 five simple offline apps for pets, health, money, kids and planning.">
+<meta property="og:image:alt" content="CleartrackApps \u2014 six simple offline apps for pets, health, money, kids and planning.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CleartrackApps \u2014 Simple offline apps for real life admin">
 <meta name="twitter:description" content="{DESC}">
