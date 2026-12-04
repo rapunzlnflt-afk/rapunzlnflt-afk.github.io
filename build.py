@@ -198,6 +198,8 @@ APPS = [
         primary=("Buy now \u2014 $4.99", go("bootstraps")),
         secondary=None,
         demo="https://cleartrackapps.com/bootstraps-demo/",
+        page="./savings/",
+        page_label="See the full Bootstraps page",
         tag="Savings goals",
     ),
     dict(
@@ -216,6 +218,8 @@ APPS = [
         primary=("Buy now \u2014 $36.99", go("cosmetic-surgery-planner")),
         secondary=None,
         demo="https://cleartrackapps.com/beauty-planner-demo/",
+        page="./cosmetic-surgery-planner/",
+        page_label="See the full Cosmetic Surgery Planner page",
         tag="Planning",
     ),
 ]

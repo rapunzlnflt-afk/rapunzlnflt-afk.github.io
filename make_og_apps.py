@@ -8,7 +8,7 @@ Copy is taken verbatim from the APPS list in build.py -- nothing invented.
 
 Run:  python3 make_og_apps.py
 Out:  assets/og-pawfolio.png, og-medical-records.png, og-budget-tracker.png,
-      og-puzzle-pig.png, og-cosmetic-surgery-planner.png
+      og-puzzle-pig.png, og-cosmetic-surgery-planner.png, og-bootstraps.png
 """
 import pathlib
 from playwright.sync_api import sync_playwright
@@ -31,7 +31,15 @@ APPS = [
     dict(slug="cosmetic-surgery-planner", name="Cosmetic Surgery Planner", tag="Planning",
          who="For anyone planning a procedure and saving up for it.",
          tint="#f6e9f0", tint2="#eae9f6"),
+    dict(slug="bootstraps", name="Bootstraps", tag="Savings goals",
+         who="For anyone saving up, one box at a time.",
+         tint="#ede8df", tint2="#e6ece9"),
 ]
+
+# Optional: pass slugs to regenerate only those cards, e.g. python3 make_og_apps.py bootstraps
+import sys
+if sys.argv[1:]:
+    APPS = [a for a in APPS if a["slug"] in sys.argv[1:]]
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
