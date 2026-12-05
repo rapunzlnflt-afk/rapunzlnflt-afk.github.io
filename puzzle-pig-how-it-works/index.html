@@ -155,6 +155,23 @@
   .end .url{ margin-top:22px; background:#FBF6EE; color:#4F6839; font-weight:800; border-radius:999px; padding:10px 18px; font-size:15px; }
   .btn.rose{ background:#C4606D; border-color:#C4606D; color:#fff; box-shadow:0 4px 12px rgba(196,96,109,0.25); }
   h1.title{ font-weight:700; }
+  /* ---------- price note + FAQ ---------- */
+  .cta .price-note{ flex-basis:100%; margin:2px 0 0; text-align:center; font-size:14px; line-height:1.45; color:var(--pg-muted); }
+  .cta .price-note a{ color:var(--sage-deep); font-weight:700; text-underline-offset:3px; }
+  .faq{ margin-top:36px; max-width:720px; margin-left:auto; margin-right:auto; }
+  .faq h2{ font-family:'Fraunces',Georgia,serif; font-weight:700; font-size:24px; color:var(--pg-text); margin:0 0 14px; text-align:center; }
+  .faq-item{ background:#fff; border:1px solid var(--pg-line); border-radius:16px; padding:0 18px; margin-top:10px; box-shadow:0 6px 24px rgba(36,39,43,0.05); }
+  .faq-item summary{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:15px 0; cursor:pointer; list-style:none; font-weight:700; font-size:16px; color:var(--pg-text); }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:""; flex:none; width:9px; height:9px; border-right:2px solid var(--sage-deep); border-bottom:2px solid var(--sage-deep); transform:rotate(45deg); margin-top:-4px; transition:transform .2s ease; }
+  .faq-item[open] summary::after{ transform:rotate(-135deg); margin-top:4px; }
+  .faq-item summary:focus-visible{ outline:3px solid rgba(128,165,97,0.45); outline-offset:2px; border-radius:8px; }
+  .faq-item p{ margin:0; padding-bottom:16px; font-size:15.5px; line-height:1.5; color:var(--pg-muted); }
+  @media (min-width:1100px){
+    body:not(.reel) .cta .price-note{ text-align:left; }
+    body:not(.reel) .faq{ grid-column:1 / -1; grid-row:3; margin-top:8px; }
+  }
+  body.reel .faq{ display:none; }
 </style>
 </head>
 <body>
@@ -226,10 +243,31 @@
   <div class="cta">
     <a class="btn rose" href="https://cleartrackapps.com/puzzle-pig-demo/">Try the free demo</a>
     <a class="btn" href="https://cleartrackapps.com/go/puzzle-pig/">Buy Puzzle Pig — $19.99</a>
+    <p class="price-note">$19.99 one-time, plus VAT in the UK &amp; EU. One key works on up to 5 devices. 30-day money-back guarantee: email <a href="mailto:cleartrackapps@gmail.com">cleartrackapps@gmail.com</a>.</p>
     <a class="back" href="../#puzzle-pig">More about Puzzle Pig</a>
     <a class="vid" href="puzzle-pig-how-it-works.mp4">Watch it as a video (MP4, 1 min)</a>
   </div>
   <div class="reelfoot"><span>Try the free demo</span>cleartrackapps.com</div>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <details class="faq-item">
+      <summary>What's the difference between the family code and the Parent PIN?</summary>
+      <p>The family code connects phones to your family. Kids enter it on their own phone, or you send them the kid invite link. You'll find it in Parent Settings. The Parent PIN is the 5-digit PIN that keeps the parent side locked: you need it to open Parent Settings and to approve chores. Every parent phone uses the same PIN, so keep it to yourself. Kids only need the family code. To add another grown-up's phone, use "Invite another parent" instead of the kid link.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do my kids' phones count toward the five devices?</summary>
+      <p>Yes. One key works on up to 5 devices, and every phone or tablet that opens Puzzle Pig counts, including your kids' phones. For example, two parent phones and three kid phones use all five.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does it work offline?</summary>
+      <p>Yes. Each phone keeps its own copy, so once Puzzle Pig is unlocked it opens without internet, and the Parent PIN still works. You need a connection to unlock it with your key and to sync chores and jars between phones. When a phone is back online, it gets the latest from the rest of the family.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is it a one-time price?</summary>
+      <p>Yes. Puzzle Pig is $19.99 once, with no subscription or monthly fee. Buyers in the UK and EU pay VAT on top, as the law there requires, and checkout shows it before you pay.</p>
+    </details>
+  </section>
 </div>
 
 <script>
