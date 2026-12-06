@@ -71,6 +71,7 @@ def footer(prefix, fine, extra=""):
         <a href="{p}pet-sitter-instructions/">Pet sitter sheet</a>
         <a href="{p}pet-sitter-intake-form/">Sitter intake form</a>
         <a href="{p}holiday-pet-sitter-checklist/">Holiday sitter checklist</a>
+        <a href="{p}budget-from-bank-statement/">Budget from a statement</a>
       </div>
       <div class="foot-col">
         <p class="foot-h">Follow</p>

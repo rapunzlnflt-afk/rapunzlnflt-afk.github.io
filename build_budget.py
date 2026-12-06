@@ -135,6 +135,8 @@ PAGE = f'''<!DOCTYPE html>
   .pf-ticks {{ display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: 1.4rem;
     font-size: var(--text-xs); color: var(--color-text-muted); }}
   .pf-ticks li::before {{ content: "\\2713"; color: var(--accent-budget); font-weight: 700; margin-right: .4rem; }}
+  .pf-nolink {{ display: inline-block; margin-top: 1rem; font-weight: 600; font-size: var(--text-sm);
+    color: var(--accent-budget); text-decoration: underline; text-underline-offset: 3px; }}
   .pf-shots {{ display: flex; gap: 1rem; justify-content: center; }}
   .pf-shot {{ flex: 1 1 0; max-width: 15rem; margin: 0; }}
   .pf-shot:nth-child(2) {{ margin-top: 2.5rem; }}
@@ -244,6 +246,7 @@ PAGE = f'''<!DOCTYPE html>
           <li>Works offline</li>
           <li>Data stays on your device</li>
         </ul>
+        <a class="pf-nolink" href="../budget-from-bank-statement/">I don't want to link my bank &rarr;</a>
       </div>
       <div class="pf-shots">
         <figure class="pf-shot">
