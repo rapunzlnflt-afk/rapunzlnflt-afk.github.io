@@ -84,6 +84,8 @@ GO_LINKS = {
     "medchart-pin-a": ("the free pet medication chart", "https://cleartrackapps.com/pet-medication-chart/?utm_source=pinterest&utm_campaign=medchart&src=pin-a"),
     "medchart-pin-b": ("the free pet medication chart", "https://cleartrackapps.com/pet-medication-chart/?utm_source=pinterest&utm_campaign=medchart&src=pin-b"),
     "medchart-pin-c": ("the free pet medication chart", "https://cleartrackapps.com/pet-medication-chart/?utm_source=pinterest&utm_campaign=medchart&src=pin-c"),
+    # MedRecords dose-sharing pin (Dec 2026)
+    "medrecords-pin": ("MedRecords", "https://cleartrackapps.com/medrecords/?utm_source=pinterest&utm_campaign=medrecords&src=pin"),
 }
 
 
