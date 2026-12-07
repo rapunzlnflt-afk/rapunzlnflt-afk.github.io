@@ -77,6 +77,13 @@ GO_LINKS = {
     # Link from the Pet Sitter Instructions page to the generator (Nov 2026), so
     # visits from that page show up as their own Cloudflare row.
     "sitter-sheet-instructions": ("the Pet Sitter Sheet Generator", "https://pawfolio-sitter-sheet.pplx.app/?src=sitter-instructions"),
+    # Pinterest test pins for the free pet medication chart (Dec 2026). Same chart
+    # image, three different headlines; each pin gets its own row in Cloudflare.
+    # A: "Free Printable Pet Medication Chart"  B: "Keep track of your pet's meds"
+    # C: "Pet sitter giving meds?"
+    "medchart-pin-a": ("the free pet medication chart", "https://cleartrackapps.com/pet-medication-chart/?utm_source=pinterest&utm_campaign=medchart&src=pin-a"),
+    "medchart-pin-b": ("the free pet medication chart", "https://cleartrackapps.com/pet-medication-chart/?utm_source=pinterest&utm_campaign=medchart&src=pin-b"),
+    "medchart-pin-c": ("the free pet medication chart", "https://cleartrackapps.com/pet-medication-chart/?utm_source=pinterest&utm_campaign=medchart&src=pin-c"),
 }
 
 
