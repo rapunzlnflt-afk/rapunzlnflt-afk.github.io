@@ -93,6 +93,8 @@ GO_LINKS = {
     "puzzlepig-chore-pin": ("Puzzle Pig", "https://cleartrackapps.com/puzzle-pig-how-it-works/?utm_source=pinterest&utm_campaign=puzzlepig-chore&src=pin"),
     # Bootstraps 100 Envelope Challenge pin (Dec 2026). Goes to the product page.
     "bootstraps-pin": ("Bootstraps", "https://cleartrackapps.com/savings/?utm_source=pinterest&utm_campaign=bootstraps&src=pin"),
+    # QR code and link on the free savings goal tracker printables (Dec 2026)
+    "savings-printable": ("Bootstraps", "https://cleartrackapps.com/savings/?utm_source=printable&utm_campaign=bootstraps&src=pdf"),
 }
 
 
