@@ -89,6 +89,10 @@ GO_LINKS = {
     "puzzlepig-pin": ("Puzzle Pig", "https://cleartrackapps.com/puzzle-pig-how-it-works/?utm_source=pinterest&utm_campaign=puzzlepig&src=pin"),
     # MedRecords dose-sharing pin (Dec 2026)
     "medrecords-pin": ("MedRecords", "https://cleartrackapps.com/medrecords/?utm_source=pinterest&utm_campaign=medrecords&src=pin"),
+    # Puzzle Pig chore-chart pin in the Garden Patch look (Dec 2026)
+    "puzzlepig-chore-pin": ("Puzzle Pig", "https://cleartrackapps.com/puzzle-pig-how-it-works/?utm_source=pinterest&utm_campaign=puzzlepig-chore&src=pin"),
+    # Bootstraps 100 Envelope Challenge pin (Dec 2026). Goes to the product page.
+    "bootstraps-pin": ("Bootstraps", "https://cleartrackapps.com/savings/?utm_source=pinterest&utm_campaign=bootstraps&src=pin"),
 }
 
 
