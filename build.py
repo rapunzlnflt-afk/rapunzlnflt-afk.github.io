@@ -282,6 +282,8 @@ FREEBIES = [
          title="Pet sitter sheet", copy="Feeding, meds, vet numbers and house notes on one page."),
     dict(href="./pet-sitter-intake-form/", img="./pet-sitter-intake-form/example-sheet.png",
          title="Sitter intake form", copy="For pet sitters: a client form with your business name at the top."),
+    dict(href="./savings-goal-tracker-printable/", img="./savings-goal-tracker-printable/emergency-fund-savings-tracker-preview.png",
+         title="Savings goal tracker", copy="Color in a box each time you save and watch your goal fill up."),
 ]
 
 # Shauna's own logo, processed by make_logo.py into a transparent PNG plus a
