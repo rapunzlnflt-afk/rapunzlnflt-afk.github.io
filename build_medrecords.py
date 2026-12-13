@@ -5,7 +5,8 @@ Same shape as /pawfolio/ (build_pawfolio.py): hero with the real app, one
 Free / Max / Care comparison, three pictures, then questions. MedRecords Free is the
 everyday app with no purchase; MedRecords Max is the Lemon Squeezy subscription
 ($4.99 a month or $29.99 a year) that adds caregiver dose sharing, Medical
-Records, Vitals, Timeline and visit notes.
+Records, Vitals, Timeline, visit notes and Medical Spending (yearly costs,
+deductibles and HSA / FSA / HRA balances).
 
 Buy links use the tracked /go/medrecords-max/ redirect; app links use
 /go/medrecords-app/, so clicks stay countable in Cloudflare. Screenshots come
@@ -51,6 +52,7 @@ PAID_FEATURES = [
     ("Vitals", ""),
     ("Timeline", ""),
     ("Visit notes", ""),
+    ("Medical Spending: deductibles &amp; HSA, FSA or HRA balances", ""),
 ]
 
 FAQ = [
@@ -77,6 +79,16 @@ FAQ = [
      "They don't need an account, and they see nothing else in your records. Send the same link to as many "
      "caregivers as you like, like a sibling, an aide or a neighbor. Each one adds their first name, so you "
      "see who gave each dose."),
+    ("What does Medical Spending track?",
+     "With MedRecords Max, you add each medical cost for the year: your share, what insurance paid, and whether "
+     "it came from your own money or an HSA, FSA or HRA. Medical Spending shows how much of each person's "
+     "deductible and out-of-pocket max is met, what's left in each account, and which claims you still need "
+     "to send or are waiting to be paid back. Enter your FSA's last day to use the money, and it warns you "
+     "once that's under 90 days away. Print a yearly summary or export a spreadsheet."),
+    ("Is Medical Spending tax or benefits advice?",
+     "No. The totals come from what you enter, and the app doesn't know your plan's rules. It keeps track "
+     "and reminds you. Your insurer's statements and your plan or benefits administrator have the final word "
+     "on what counts toward your deductible, what's eligible and when your FSA money runs out."),
     ("What does MedRecords Care add?",
      "Everything in Max, plus a daily care log for the person you look after. Log meals and snacks, PT "
      "and OT, bathing, changing clothes and cleaning, mood from 1 to 10 and awareness, each with notes, "
@@ -94,7 +106,7 @@ FAQ = [
      "You pay only the difference, and you keep the same key. Can't find the email? Email "
      "cleartrackapps@gmail.com and we'll switch it for you."),
     ("What happens if I cancel?",
-     "Your records stay. Medical Records, vitals and visit notes stay visible, printable and exportable. "
+     "Your records stay. Medical Records, vitals, visit notes and medical spending stay visible, printable and exportable. "
      "You just can't add new ones until you subscribe again, and caregiver sharing and the shared care "
      "log stop. Nothing is deleted."),
     ("I already bought Medical Records Keeper. Am I losing anything?",
@@ -261,7 +273,7 @@ PAGE = f'''<!DOCTYPE html>
   @media (min-width: 46rem) {{
     .plans {{ grid-template-columns: 1fr 1fr; align-items: stretch; }}
     .plans .plan:first-child {{ grid-column: 1 / -1; }}
-    .looks {{ grid-template-columns: repeat(3, 1fr); }}
+    .looks {{ grid-template-columns: repeat(2, 1fr); }}
   }}
   @media (min-width: 62rem) {{
     .plans {{ grid-template-columns: repeat(3, 1fr); }}
@@ -311,7 +323,7 @@ PAGE = f'''<!DOCTYPE html>
   <section class="pf-sec pf-sec-alt" id="plans" aria-labelledby="plans-h">
     <div class="wrap">
       <h2 class="pf-h2" id="plans-h">Free, Max or Care</h2>
-      <p class="pf-sub">Free isn't a trial. Max adds caregiver dose sharing and the long-term records. Care adds a daily care log your caregivers share.</p>
+      <p class="pf-sub">Free isn't a trial. Max adds caregiver dose sharing, the long-term records and a yearly medical spending tracker. Care adds a daily care log your caregivers share.</p>
       <div class="plans">
         <div class="plan">
           <p class="plan-name">MedRecords <span class="pf-tag">Free</span></p>
@@ -342,6 +354,7 @@ PAGE = f'''<!DOCTYPE html>
 {care_list()}
           </ul>
           <a class="btn btn-primary btn-lg js-care-cta" href="{BUY_CARE}">Get MedRecords Care</a>
+          <a class="btn btn-ghost btn-lg" style="margin-top:.6rem" href="https://cleartrackapps.com/medical-records-demo/#/care" data-testid="link-care-demo">Try the Care demo</a>
           <p class="plan-fine">One key works on 3 devices. Have Max? Switch to Care from your receipt email and keep your key.</p>
         </div>
       </div>
@@ -352,7 +365,7 @@ PAGE = f'''<!DOCTYPE html>
     <div class="wrap">
       <h2 class="pf-h2" id="clip-h">See caregiver sharing in action</h2>
       <div class="clip">
-        <div class="clip-vid"><video class="js-clip" muted loop playsinline preload="none" poster="../assets/medrecords-caregiver-clip.jpg" aria-label="Walkthrough: Dana taps Given on the shared link, and Carol's MedRecords shows Given by Dana."><source src="../assets/medrecords-caregiver-clip.mp4" type="video/mp4"></video></div>
+        <div class="clip-vid"><video class="js-clip" muted loop playsinline preload="none" poster="../assets/medrecords-caregiver-clip.jpg?v=2" aria-label="Walkthrough on two phones: Carol shares Mom's doses, Dana taps Given on the link, and Carol's MedRecords shows Given by Dana."><source src="../assets/medrecords-caregiver-clip.mp4?v=2" type="video/mp4"></video></div>
         <div class="clip-copy">
           <p class="look-tag">MedRecords Max</p>
           <ol>
@@ -376,6 +389,7 @@ PAGE = f'''<!DOCTYPE html>
             <span class="look-body">
               <span class="look-tag">Care</span><span class="look-title">A daily care log the whole family shares</span>
               <span class="look-copy" style="display:block">Meals, therapy, mood, awareness and what she declined, with who logged each one.</span>
+              <a class="look-copy" style="display:block;margin-top:.5rem;font-weight:600;text-decoration:underline" href="https://cleartrackapps.com/medical-records-demo/#/care">Try the Care Log in the demo</a>
             </span>
           </div>
         </li>
@@ -394,6 +408,16 @@ PAGE = f'''<!DOCTYPE html>
             <span class="look-body">
               <span class="look-tag">Max</span><span class="look-title">Every visit and note, in one timeline</span>
               <span class="look-copy" style="display:block">Newest first, with notes flagged for the next appointment.</span>
+            </span>
+          </div>
+        </li>
+        <li>
+          <div class="look">
+            <span class="look-img top"><img src="../assets/medrecords-spending.png" width="1200" height="900" alt="MedRecords Medical Spending for the sample Jamie Rivera: $690 of a $1,500 deductible met with $810 to go, and $690 of a $4,000 out-of-pocket max." loading="lazy" decoding="async"></span>
+            <span class="look-body">
+              <span class="look-tag">Max</span><span class="look-title">See what's left on your deductible</span>
+              <span class="look-copy" style="display:block">Track the year's medical costs and what's left in your HSA, FSA or HRA, with a warning when your FSA deadline is under 90 days away.</span>
+              <a class="look-copy" style="display:block;margin-top:.5rem;font-weight:600;text-decoration:underline" href="https://cleartrackapps.com/medical-records-demo/#/spending">Try Medical Spending in the demo</a>
             </span>
           </div>
         </li>

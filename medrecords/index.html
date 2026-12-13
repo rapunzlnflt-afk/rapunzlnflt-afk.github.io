@@ -122,7 +122,7 @@
   @media (min-width: 46rem) {
     .plans { grid-template-columns: 1fr 1fr; align-items: stretch; }
     .plans .plan:first-child { grid-column: 1 / -1; }
-    .looks { grid-template-columns: repeat(3, 1fr); }
+    .looks { grid-template-columns: repeat(2, 1fr); }
   }
   @media (min-width: 62rem) {
     .plans { grid-template-columns: repeat(3, 1fr); }
@@ -185,7 +185,7 @@
   <section class="pf-sec pf-sec-alt" id="plans" aria-labelledby="plans-h">
     <div class="wrap">
       <h2 class="pf-h2" id="plans-h">Free, Max or Care</h2>
-      <p class="pf-sub">Free isn't a trial. Max adds caregiver dose sharing and the long-term records. Care adds a daily care log your caregivers share.</p>
+      <p class="pf-sub">Free isn't a trial. Max adds caregiver dose sharing, the long-term records and a yearly medical spending tracker. Care adds a daily care log your caregivers share.</p>
       <div class="plans">
         <div class="plan">
           <p class="plan-name">MedRecords <span class="pf-tag">Free</span></p>
@@ -215,6 +215,7 @@
             <li>Vitals</li>
             <li>Timeline</li>
             <li>Visit notes</li>
+            <li>Medical Spending: deductibles &amp; HSA, FSA or HRA balances</li>
           </ul>
           <a class="btn btn-primary btn-lg js-upgrade-cta" href="https://cleartrackapps.com/go/medrecords-max/">Get MedRecords Max</a>
           <p class="plan-fine">One key works on 3 devices. If you stop paying, your records stay visible, printable and exportable. Already using the app? You keep Max and Care for good.</p>
@@ -289,6 +290,16 @@
             </span>
           </div>
         </li>
+        <li>
+          <div class="look">
+            <span class="look-img top"><img src="../assets/medrecords-spending.png" width="1200" height="900" alt="MedRecords Medical Spending for the sample Jamie Rivera: $690 of a $1,500 deductible met with $810 to go, and $690 of a $4,000 out-of-pocket max." loading="lazy" decoding="async"></span>
+            <span class="look-body">
+              <span class="look-tag">Max</span><span class="look-title">See what's left on your deductible</span>
+              <span class="look-copy" style="display:block">Track the year's medical costs and what's left in your HSA, FSA or HRA, with a warning when your FSA deadline is under 90 days away.</span>
+              <a class="look-copy" style="display:block;margin-top:.5rem;font-weight:600;text-decoration:underline" href="https://cleartrackapps.com/medical-records-demo/#/spending">Try Medical Spending in the demo</a>
+            </span>
+          </div>
+        </li>
       </ul>
       <p class="pf-sub" style="margin-top:1.25rem">Want a paper copy for the fridge too? <a href="../medication-tracker/" style="color:var(--accent-medical);font-weight:600">Print a free weekly medication chart &rarr;</a></p>
     </div>
@@ -319,6 +330,14 @@
         <p>With MedRecords Max, you text or email a caregiver a link to the medications you choose. They get a reminder when a dose is due and tap Given or Skip on their own phone. They don't need an account, and they see nothing else in your records. Send the same link to as many caregivers as you like, like a sibling, an aide or a neighbor. Each one adds their first name, so you see who gave each dose.</p>
       </details>
       <details class="faq-item">
+        <summary>What does Medical Spending track?</summary>
+        <p>With MedRecords Max, you add each medical cost for the year: your share, what insurance paid, and whether it came from your own money or an HSA, FSA or HRA. Medical Spending shows how much of each person's deductible and out-of-pocket max is met, what's left in each account, and which claims you still need to send or are waiting to be paid back. Enter your FSA's last day to use the money, and it warns you once that's under 90 days away. Print a yearly summary or export a spreadsheet.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Medical Spending tax or benefits advice?</summary>
+        <p>No. The totals come from what you enter, and the app doesn't know your plan's rules. It keeps track and reminds you. Your insurer's statements and your plan or benefits administrator have the final word on what counts toward your deductible, what's eligible and when your FSA money runs out.</p>
+      </details>
+      <details class="faq-item">
         <summary>What does MedRecords Care add?</summary>
         <p>Everything in Max, plus a daily care log for the person you look after. Log meals and snacks, PT and OT, bathing, changing clothes and cleaning, mood from 1 to 10 and awareness, each with notes, and mark anything the patient declined. Share the log, and every caregiver logs from their own phone and sees each other's entries, along with the patient's conditions.</p>
       </details>
@@ -336,7 +355,7 @@
       </details>
       <details class="faq-item">
         <summary>What happens if I cancel?</summary>
-        <p>Your records stay. Medical Records, vitals and visit notes stay visible, printable and exportable. You just can't add new ones until you subscribe again, and caregiver sharing and the shared care log stop. Nothing is deleted.</p>
+        <p>Your records stay. Medical Records, vitals, visit notes and medical spending stay visible, printable and exportable. You just can't add new ones until you subscribe again, and caregiver sharing and the shared care log stop. Nothing is deleted.</p>
       </details>
       <details class="faq-item">
         <summary>I already bought Medical Records Keeper. Am I losing anything?</summary>

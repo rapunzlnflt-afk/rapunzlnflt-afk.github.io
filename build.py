@@ -95,6 +95,9 @@ GO_LINKS = {
     "bootstraps-pin": ("Bootstraps", "https://cleartrackapps.com/savings/?utm_source=pinterest&utm_campaign=bootstraps&src=pin"),
     # QR code and link on the free savings goal tracker printables (Dec 2026)
     "savings-printable": ("Bootstraps", "https://cleartrackapps.com/savings/?utm_source=printable&utm_campaign=bootstraps&src=pdf"),
+    # MedRecords Medical Spending pin: "Money left in your FSA?" (Dec 2026). Its own
+    # slug so clicks from this pin show up as a separate Cloudflare row.
+    "medrecords-fsa-pin": ("MedRecords", "https://cleartrackapps.com/medrecords/?utm_source=pinterest&utm_campaign=medrecords-spending&src=fsa-pin"),
 }
 
 
