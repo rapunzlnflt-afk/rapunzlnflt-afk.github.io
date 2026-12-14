@@ -130,6 +130,21 @@
   .price-grid { display: grid; gap: .5rem; }
   @media (min-width: 62rem) { .price-grid { grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
     .price-grid .plans { margin-top: 0; } }
+  /* 52-Week Challenge card, right under the hero (Dec 2026). */
+  .wk52-sec { padding: 0 0 clamp(1.5rem, 4vw, 2.5rem); }
+  .wk52 { display: grid; grid-template-columns: 6.5rem 1fr; gap: clamp(1rem, 3vw, 2rem);
+    align-items: center; background: var(--color-surface); border: 1px solid var(--color-border);
+    border-top: 3px solid var(--accent-bootstraps); border-radius: var(--radius-lg);
+    padding: clamp(1rem, 3vw, 1.6rem); box-shadow: var(--shadow-sm); max-width: 52rem; }
+  .wk52-img { border-radius: 14px; overflow: hidden; border: 1px solid var(--color-border); background: #fff; }
+  .wk52-img img { width: 100%; height: auto; display: block; }
+  .wk52 h2 { font-family: Zodiak, Georgia, serif; font-weight: 700; letter-spacing: -.015em;
+    font-size: clamp(1.2rem, 3.4vw, 1.75rem); line-height: 1.15; }
+  @media (min-width: 46rem) { .wk52 { grid-template-columns: 10.5rem 1fr; } }
+  .wk52 p { margin-top: .5rem; font-size: var(--text-sm); color: var(--color-text-muted); max-width: 46ch; }
+  .wk52 .wk52-link { display: inline-block; margin-top: .8rem; font-weight: 600; font-size: var(--text-sm);
+    color: var(--accent-bootstraps); text-decoration: none; }
+  .wk52 .wk52-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   @media (min-width: 46rem) {
     .looks { grid-template-columns: repeat(3, 1fr); }
   }
@@ -185,6 +200,21 @@
           <div class="pf-frame"><img src="../assets/bootstraps-even-grid.png" width="780" height="1600" decoding="async"
             alt="A Bootstraps emergency fund grid of even $10 boxes, with the first 30 boxes stomped and the next box partly filled."></div>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wk52-sec" aria-labelledby="wk52-h">
+    <div class="wrap">
+      <div class="wk52">
+        <div class="wk52-img"><img src="../assets/bootstraps-52-week.png" width="780" height="1352" loading="lazy" decoding="async"
+          alt="A Bootstraps 52-Week Challenge grid with boxes numbered 1 to 52 and the first 8 boxes stomped."></div>
+        <div>
+          <p class="look-tag">Starter goal</p>
+          <h2 id="wk52-h">The 52&#8209;Week Challenge, ready to go</h2>
+          <p>Pick it from the starter goals and all 52 boxes are set up: $1 in week 1, $2 in week 2, $1,378 by week 52. Stomp one box each week you save.</p>
+          <a class="wk52-link js-demo-cta" href="https://cleartrackapps.com/bootstraps-demo/">Try it in the free demo &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
