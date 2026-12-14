@@ -98,6 +98,9 @@ GO_LINKS = {
     # MedRecords Medical Spending pin: "Money left in your FSA?" (Dec 2026). Its own
     # slug so clicks from this pin show up as a separate Cloudflare row.
     "medrecords-fsa-pin": ("MedRecords", "https://cleartrackapps.com/medrecords/?utm_source=pinterest&utm_campaign=medrecords-spending&src=fsa-pin"),
+    # Bootstraps 52-Week Challenge pin (Dec 2026). Goes to the product page and
+    # gets its own row in Cloudflare, separate from the earlier Bootstraps pin.
+    "bootstraps-52week-pin": ("Bootstraps", "https://cleartrackapps.com/savings/?utm_source=pinterest&utm_campaign=bootstraps-52week&src=pin"),
 }
 
 

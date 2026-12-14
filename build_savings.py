@@ -260,8 +260,8 @@ PAGE = f'''<!DOCTYPE html>
             alt="Bootstraps goals screen: $1,132 saved across 4 savings goals, a 9-week streak, and goals including a Christmas countdown and an emergency fund."></div>
         </figure>
         <figure class="pf-shot">
-          <div class="pf-frame"><img src="../assets/bootstraps-grid.png" width="780" height="1600" decoding="async"
-            alt="A Bootstraps savings grid shaped like a heart, with mixed box amounts from $15 to $90 and stomped boxes checked off."></div>
+          <div class="pf-frame"><img src="../assets/bootstraps-even-grid.png" width="780" height="1600" decoding="async"
+            alt="A Bootstraps emergency fund grid of even $10 boxes, with the first 30 boxes stomped and the next box partly filled."></div>
         </figure>
       </div>
     </div>
