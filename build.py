@@ -103,6 +103,9 @@ GO_LINKS = {
     # Bootstraps 52-Week Challenge pin (Dec 2026). Goes to the product page and
     # gets its own row in Cloudflare, separate from the earlier Bootstraps pin.
     "bootstraps-52week-pin": ("Bootstraps", "https://cleartrackapps.com/savings/?utm_source=pinterest&utm_campaign=bootstraps-52week&src=pin"),
+    # Free chore chart for multiple kids pin (Dec 2026). Goes to the free page,
+    # which hands off to Puzzle Pig.
+    "chore-chart-pin": ("the free chore chart for multiple kids", "https://cleartrackapps.com/chore-chart-for-multiple-kids/?utm_source=pinterest&utm_campaign=chore-chart&src=pin"),
 }
 
 
