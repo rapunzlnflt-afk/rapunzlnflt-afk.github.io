@@ -95,6 +95,8 @@ GO_LINKS = {
     "bootstraps-pin": ("Bootstraps", "https://cleartrackapps.com/savings/?utm_source=pinterest&utm_campaign=bootstraps&src=pin"),
     # QR code and link on the free savings goal tracker printables (Dec 2026)
     "savings-printable": ("Bootstraps", "https://cleartrackapps.com/savings/?utm_source=printable&utm_campaign=bootstraps&src=pdf"),
+    # QR code and link on the free chore chart printables for multiple kids (Dec 2026)
+    "chore-chart-printable": ("Puzzle Pig", "https://cleartrackapps.com/puzzle-pig-how-it-works/?utm_source=printable&utm_campaign=puzzlepig-chore-chart&src=pdf"),
     # MedRecords Medical Spending pin: "Money left in your FSA?" (Dec 2026). Its own
     # slug so clicks from this pin show up as a separate Cloudflare row.
     "medrecords-fsa-pin": ("MedRecords", "https://cleartrackapps.com/medrecords/?utm_source=pinterest&utm_campaign=medrecords-spending&src=fsa-pin"),
@@ -290,6 +292,8 @@ FREEBIES = [
          title="Sitter intake form", copy="For pet sitters: a client form with your business name at the top."),
     dict(href="./savings-goal-tracker-printable/", img="./savings-goal-tracker-printable/emergency-fund-savings-tracker-preview.png",
          title="Savings goal tracker", copy="Color in a box each time you save and watch your goal fill up."),
+    dict(href="./chore-chart-for-multiple-kids/", img="./chore-chart-for-multiple-kids/chore-chart-example-preview.png",
+         title="Chore chart for multiple kids", copy="A weekly chart for 2, 3 or 4 kids, with what each chore pays."),
 ]
 
 # Shauna's own logo, processed by make_logo.py into a transparent PNG plus a
