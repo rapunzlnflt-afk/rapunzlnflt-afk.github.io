@@ -33,7 +33,9 @@ APPS = [
          tint="#f6e9f0", tint2="#eae9f6"),
     dict(slug="bootstraps", name="Bootstraps", tag="Savings goals",
          who="For anyone saving up, one box at a time.",
-         tint="#ede8df", tint2="#e6ece9"),
+         tint="#ede8df", tint2="#e6ece9",
+         # Brighter boot icon from the demo/app 1.7.5 / 1.8.6 (assets/icons/bootstraps-512.png).
+         icon="./assets/icons/bootstraps-512.png"),
 ]
 
 # Optional: pass slugs to regenerate only those cards, e.g. python3 make_og_apps.py bootstraps
@@ -49,7 +51,7 @@ TEMPLATE = """<!DOCTYPE html>
   * {{ margin:0; box-sizing:border-box; }}
   body {{ width:1200px; height:630px; background:#f5f6f8; font-family:'General Sans',sans-serif;
          color:#24272b; padding:74px 80px; display:flex; flex-direction:column;
-         justify-content:space-between;
+         justify-content:space-between; position:relative;
          background-image: linear-gradient(160deg,#fafbfc 0%,#f5f6f8 40%,#eceff3 75%,#e6e9ee 100%); }}
   .top {{ display:flex; align-items:center; gap:20px; }}
   .top img.logo {{ width:206px; height:auto; display:block; }}
@@ -61,8 +63,12 @@ TEMPLATE = """<!DOCTYPE html>
           border:1.5px solid #d0d4db; color:#3c4148; background:#ffffff; }}
   .chip.lead {{ background:linear-gradient(135deg,#7f9d94,#5e7c73 55%,#4f6b63); border-color:#5e7c73; color:#ffffff; font-weight:600;
                box-shadow:0 4px 12px rgba(79,107,99,.25); }}
+  img.appicon {{ position:absolute; right:96px; top:50%; transform:translateY(-50%);
+                width:300px; height:300px; border-radius:66px;
+                box-shadow:0 18px 40px rgba(36,39,43,.22); }}
 </style></head>
 <body>
+  {icon_html}
   <div class="top">
     <img class="logo" src="./assets/logo.png" alt="Cleartrack Apps">
   </div>
@@ -86,7 +92,7 @@ with sync_playwright() as pw:
     for a in APPS:
         # Long names need a smaller headline so they stay on two lines.
         size = 66 if len(a["name"]) <= 14 else (58 if len(a["name"]) <= 24 else 54)
-        tmp.write_text(TEMPLATE.format(size=size, **{"price": "Pay once", **a}), encoding="utf-8")
+        tmp.write_text(TEMPLATE.format(size=size, icon_html=(f'<img class="appicon" src="{a["icon"]}" alt="">' if a.get("icon") else ""), **{"price": "Pay once", **{k: v for k, v in a.items() if k != "icon"}}), encoding="utf-8")
         pg.goto(tmp.as_uri())
         pg.wait_for_timeout(2500)
         out = D / f"assets/og-{a['slug']}.png"
