@@ -47,6 +47,9 @@ FAQ = [
     ("Do I have to link my bank?",
      "No. There's no bank login at all. When you set money aside, tap + and enter the amount, "
      "or tap a box to stomp it. You move the money yourself, in whatever account you like."),
+    ("How is this different from Budget Tracker?",
+     "Bootstraps' Budget tab is a quick monthly check of your income, bills and what's left for your goals; "
+     "<a href=\"../budget/\">Budget Tracker</a> is the full budget, with spending by category, debt payoff and bank statement imports."),
     ("What kinds of goals can I make?",
      "Any name and any amount. Choose even boxes, mixed big and small boxes, boxes that count up "
      "($1, $2, $3\u2026), or a countdown with one box a day. You can also start from a ready-made goal like "
@@ -150,6 +153,7 @@ PAGE = f'''<!DOCTYPE html>
   .pf-frame {{ position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 780 / 1280;
     border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); }}
   .pf-frame img {{ width: 100%; height: auto; display: block; }}
+  .pf-cap {{ margin-top: .55rem; text-align: center; font-size: var(--text-xs); color: var(--color-text-muted); }}
   .pf-frame::after {{ content: ""; position: absolute; inset: auto 0 0 0; height: 16%;
     background: linear-gradient(to bottom, transparent, var(--color-surface)); pointer-events: none; }}
 
@@ -271,8 +275,9 @@ PAGE = f'''<!DOCTYPE html>
       </div>
       <div class="pf-shots">
         <figure class="pf-shot">
-          <div class="pf-frame"><img src="../assets/bootstraps-goals.png" width="780" height="1600" decoding="async"
-            alt="Bootstraps goals screen: $1,132 saved across 4 savings goals, a 9-week streak, and goals including a Christmas countdown and an emergency fund."></div>
+          <div class="pf-frame"><img src="../assets/bootstraps-goals.png?v=2" width="780" height="1600" decoding="async"
+            alt="Bootstraps goals screen: $1,240 saved across 4 savings goals, an 8-week streak, 1 goal kicked (finished), and goals including a Christmas countdown and an emergency fund."></div>
+          <figcaption class="pf-cap">&ldquo;Kicked&rdquo; = a goal you've finished.</figcaption>
         </figure>
         <figure class="pf-shot">
           <div class="pf-frame"><img src="../assets/bootstraps-even-grid.png" width="780" height="1600" decoding="async"
@@ -331,7 +336,7 @@ PAGE = f'''<!DOCTYPE html>
       <ul class="looks">
         <li>
           <div class="look">
-            <span class="look-img top"><img src="../assets/bootstraps-paycheck.png" width="780" height="584" alt="Bootstraps emergency fund goal: $695 to go, save $63.19 per paycheck every 2 weeks to finish by May 3, 2027, next reward at 50%, with Print grid and Take money out buttons." loading="lazy" decoding="async"></span>
+            <span class="look-img top"><img src="../assets/bootstraps-paycheck.png?v=2" width="780" height="584" alt="Bootstraps emergency fund goal: $695 to go, estimated finish May 2027, save $63.19 per paycheck every 2 weeks to finish by May 15, 2027, next reward at 50%, with Print grid and Take money out buttons." loading="lazy" decoding="async"></span>
             <span class="look-body">
               <span class="look-title">A plan for every payday</span>
               <span class="look-copy" style="display:block">Add a target date and how often you're paid, and Bootstraps shows what to set aside each paycheck.</span>
