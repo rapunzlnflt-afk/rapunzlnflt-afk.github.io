@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes the free chore chart printables in ./chore-chart-for-multiple-kids/:
 US-letter weekly chore charts for 2, 3 and 4 kids (a block per child with
-chore, pays, Mon-Sun check boxes and an earned-this-week line), a filled-in
+chore, pays, Sun-Sat check boxes and an earned-this-week line), a filled-in
 example for a sample family, and preview PNGs for the page. The QR code opens
 /go/chore-chart-printable/ so scans count as their own row in Cloudflare.
 """
@@ -23,7 +23,7 @@ for n, f in [("LB", "Lato-Black.ttf"), ("LBo", "Lato-Bold.ttf"), ("LR", "Lato-Re
 SAGE = (0.31, 0.41, 0.22); INK = (0.20, 0.25, 0.16); MUTED = (0.40, 0.43, 0.37); LINE = (0.70, 0.72, 0.66)
 KID = [(0.85, 0.50, 0.54), (0.47, 0.62, 0.35), (0.85, 0.68, 0.28), (0.45, 0.58, 0.74)]
 PEN = (0.16, 0.24, 0.45)  # "handwriting" ink on the example sheet
-DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 W, H = letter
 M = 36
 
@@ -64,7 +64,7 @@ def sheet(path, kids, example=None):
     if example:
         c.setFillColorRGB(*PEN); c.setFont("LI", 12); c.drawString(M + 52, y + 1, "Jan 4")
     c.setFillColorRGB(*MUTED); c.setFont("LR", 9.5)
-    c.drawRightString(W - M, y, "Check a box each day the chore is done. Add up what each child earned on Sunday.")
+    c.drawRightString(W - M, y, "Check a box each day the chore is done. Add up what each child earned on Saturday.")
 
     # kid blocks
     top = y - 16

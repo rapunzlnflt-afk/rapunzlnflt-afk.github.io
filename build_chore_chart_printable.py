@@ -37,8 +37,8 @@ HOW = [
     ("List their chores and what each one pays.",
      "Leave Pays blank if you don't pay for chores. The chart works either way."),
     ("Check a box each day the chore is done.",
-     "Mon through Sun, one box per day. Skip the days a chore doesn't happen."),
-    ("Add it up on Sunday.",
+     "Sun through Sat, one box per day. Skip the days a chore doesn't happen."),
+    ("Add it up on Saturday.",
      "Count the checks in each row, times what the chore pays, and write the total in Earned this week."),
     ("Print a fresh sheet each week.",
      "Write the date at the top so you can look back at past weeks."),
@@ -54,7 +54,7 @@ TIPS = [
     ("Keep it to three to five chores each.",
      "A short list they can finish beats a long one they give up on."),
     ("Pay on the same day every week.",
-     "Kids stay motivated when they know Sunday is when the checks turn into money."),
+     "Kids stay motivated when they know Saturday is when the checks turn into money."),
 ]
 
 FAQ = [
@@ -242,14 +242,14 @@ PAGE = f'''<!DOCTYPE html>
       <p class="cc-sub cc-center">Each one prints on a single sheet of US letter paper. Here's a sample week for three kids.</p>
       <figure class="chart-fig">
         <a href="chore-chart-example.pdf" target="_blank" rel="noopener"><img src="chore-chart-example-preview.png" width="935" height="1210" loading="lazy"
-          alt="Weekly chore chart for three kids, filled in for Sophie, Leo and Maya, with chores, what each pays, check marks for Monday to Sunday and each child's total earned"></a>
+          alt="Weekly chore chart for three kids, filled in for Sophie, Leo and Maya, with chores, what each pays, check marks for Sunday to Saturday and each child's total earned"></a>
         <figcaption>Sample names. The blank charts have a Name line for each child.</figcaption>
       </figure>
       <div class="dls" id="downloads">
 {downloads()}
       </div>
       <div class="cc-text">
-        <p class="cc-text-h">Rather skip the Sunday math?</p>
+        <p class="cc-text-h">Rather skip the Saturday math?</p>
         <p>In the Puzzle Pig app, each child taps &ldquo;I Did It!&rdquo; and you approve it on your phone.
           It adds up what each child earned for you. The printable stays free.</p>
         <a class="cc-text-link" href="{TIP_LINK}">See how Puzzle Pig works&nbsp;&rarr;</a>
