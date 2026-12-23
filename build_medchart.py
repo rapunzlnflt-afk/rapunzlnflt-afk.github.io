@@ -15,6 +15,7 @@ OUT_DIR = ROOT / "pet-medication-chart"
 URL = "https://cleartrackapps.com/pet-medication-chart/"
 APP = "https://cleartrackapps.com/go/pawfolio-app/?src=medchart-page"
 DEMO = "https://cleartrackapps.com/go/pawfolio-demo/?src=medchart-page"
+HERO_APP = "https://cleartrackapps.com/go/medchart-button/"
 TIP_LINK = "https://cleartrackapps.com/go/pawfolio-app/?src=medchart-tip"
 
 from ct_beacon import CF_BEACON
@@ -160,6 +161,12 @@ PAGE = f'''<!DOCTYPE html>
     font-size: clamp(1.5rem, 4vw, 2.2rem); max-width: 26ch; }}
   .ps-sub {{ max-width: 52ch; margin-top: .6rem; opacity: .78; }}
   .ps-actions {{ display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; margin-top: 1.4rem; }}
+  .mc-app {{ max-width: 30rem; margin: 1.4rem auto 0; padding: 1rem 1.1rem 1.05rem; border-radius: 16px;
+    background: color-mix(in srgb, currentColor 6%, transparent); }}
+  .mc-app p {{ margin: 0 auto; max-width: none; }}
+  .mc-app-h {{ font-weight: 600; }}
+  .mc-app .btn {{ margin: .65rem 0 .6rem; }}
+  .mc-app-n {{ font-size: .95rem; }}
   .ps-note {{ margin-top: .8rem; font-size: .9rem; opacity: .62; text-align: center; }}
   .ps-list {{ max-width: 58ch; margin: 1.2rem 0 0; padding-left: 1.2rem; display: grid; gap: .7rem; }}
   ol.ps-list {{ padding-left: 1.4rem; }}
@@ -212,6 +219,11 @@ PAGE = f'''<!DOCTYPE html>
       <div class="ps-actions">
         <a class="btn btn-primary btn-lg" href="#builder">Build your chart</a>
         <a class="btn btn-ghost btn-lg" href="#downloads">Download a ready-made PDF</a>
+      </div>
+      <div class="mc-app">
+        <p class="mc-app-h">Rather keep track on your phone?</p>
+        <a class="btn btn-primary btn-lg" href="{HERO_APP}">Track these meds in Pawfolio&nbsp;Free</a>
+        <p class="mc-app-n">Free to keep using, not a trial. <span style="white-space:nowrap">No account needed.</span></p>
       </div>
     </div>
   </section>
