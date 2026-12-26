@@ -22,6 +22,13 @@ DEMO = "https://cleartrackapps.com/go/pawfolio-demo/?src=holiday-page"
 ASPCA = "https://www.aspca.org/pet-care/general-pet-care/holiday-safety-tips"
 ASPCA_NEWS = "https://www.aspca.org/news/top-ten-holiday-pet-hazards-watch-out"
 ASPCA_PRESS = "https://www.aspca.org/about-us/press-releases/turkey-tinsel-mistletoe"
+ASPCA_NYE = "https://www.aspca.org/news/ring-pet-safe-new-year-these-expert-safety-tips"
+# ID tags, microchips, closed doors and gates (the New Year page doesn't cover these).
+ASPCA_DOORS = "https://www.aspca.org/news/how-have-fantastic-fourth-july-your-pets"
+# Soft music, indoor room, cleaning up after fireworks.
+ASPCA_FIREWORKS = "https://www.aspca.org/pet-care/general-pet-care/fourth-july-safety-tips"
+# "Quiet, sheltered and escape-proof area" during fireworks.
+ASPCA_ROOM = "https://www.aspca.org/pet-care/general-pet-care/hot-weather-safety-tips"
 APCC = "https://www.aspca.org/pet-care/animal-poison-control"
 
 TITLE = "Holiday Pet Sitter Checklist: Free Printable"
@@ -74,6 +81,20 @@ SECTIONS = [
         ("poison", "Add a pet poison line to your contact list.",
          "ASPCA Animal Poison Control is (888) 426-4435. A consultation fee may apply."),
     ]),
+    ("New Year's Eve", "Plan for the noise", [
+        ("nye-noise", "Plan for fireworks and noisemakers.",
+         "Ask the sitter to keep pets indoors with soft music on, and to check on them."),
+        ("nye-room", "Set up a quiet, escape-proof room.",
+         "Use a bedroom or another room your pet knows, with the windows shut. Add blankets, and show the sitter."),
+        ("nye-tags", "Check ID tags and microchip info again.",
+         "Tags on, and your current phone number on both, in case a scared pet bolts."),
+        ("nye-doors", "Keep doors and gates shut during parties.",
+         "Know where each pet is before anyone opens the door."),
+        ("nye-alcohol", "Keep alcohol well out of reach.",
+         "It can cause vomiting and unsteady walking, and in severe cases a major drop in blood pressure and body temperature."),
+        ("nye-debris", "Clear fireworks debris before pets go back out.",
+         "Fireworks contain chemicals and heavy metals, and eating them is very dangerous for pets."),
+    ]),
     ("The day you leave", "Hand it over", [
         ("layout", "Lay out food, medications and the leash.",
          "Put them where the sitter will look first."),
@@ -110,19 +131,31 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+# Extra bits for one section: an anchor to link to, and its own source line.
+SECTION_ID = {"New Year's Eve": "new-years-eve"}
+SECTION_SRC = {
+    "New Year's Eve": f'''
+        <p class="hc-src">From ASPCA guidance: <a href="{ASPCA_NYE}" target="_blank" rel="noopener">New Year's tips</a>,
+          <a href="{ASPCA_FIREWORKS}" target="_blank" rel="noopener">fireworks noise and cleanup</a>,
+          <a href="{ASPCA_ROOM}" target="_blank" rel="noopener">an escape-proof space</a>, and
+          <a href="{ASPCA_DOORS}" target="_blank" rel="noopener">doors, ID tags and microchips</a>.</p>''',
+}
+
+
 def section_html(i, sec):
     title, kicker, items = sec
+    anchor = f' id="{SECTION_ID[title]}"' if title in SECTION_ID else ""
     lis = "\n".join(
         f'''          <li><label class="ck"><input type="checkbox" data-k="{k}"><span class="box" aria-hidden="true"></span>'''
         f'''<span class="ck-t"><strong>{esc(b)}</strong> {esc(d)}</span></label></li>'''
         for k, b, d in items)
     return f'''
-      <section class="hc-sec">
+      <section class="hc-sec"{anchor}>
         <p class="hc-kicker">{i}. {kicker}</p>
         <h3>{title}</h3>
         <ul class="hc-list">
 {lis}
-        </ul>
+        </ul>{SECTION_SRC.get(title, "")}
       </section>'''
 
 
@@ -212,6 +245,7 @@ PAGE = f'''<!DOCTYPE html>
   .hc-sec h3 {{ font-family: inherit; font-weight: 600; font-size: 1.05rem; margin: 0 0 .5rem;
     padding-bottom: .35rem; border-bottom: 2px solid var(--hc-accent); color: var(--color-text); }}
   .hc-sec {{ margin-top: 1.5rem; }}
+  .hc-sec[id] {{ scroll-margin-top: 7.5rem; }}
   .hc-kicker {{ margin: 0 0 .15rem; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--hc-berry); }}
   .hc-list {{ list-style: none; margin: 0; padding: 0; }}
   .hc-list li + li {{ border-top: 1px solid var(--color-border); }}
@@ -252,15 +286,17 @@ PAGE = f'''<!DOCTYPE html>
     body {{ background: #fff !important; color: #000 !important; }}
     .site-head, .site-foot, .hc-hero, .hc-hide-print, .sheet-tools, .skip, .faq, .hc-more {{ display: none !important; }}
     .hc-sec-wrap {{ padding: 0 !important; background: none !important; }}
-    .sheet {{ border: 0; padding: 0; margin: 0; max-width: none; background: none; font-size: 9pt; }}
+    .sheet {{ border: 0; padding: 0; margin: 0; max-width: none; background: none; font-size: 8.4pt; }}
     .sheet-title {{ font-size: 15pt; }}
     .print-only {{ display: block; font-size: 8.5pt; color: #333; font-weight: 600; margin: 0; }}
     .hc-progress {{ display: none; }}
-    .hc-sec {{ margin-top: .4rem; break-inside: avoid; }}
+    .hc-sec {{ margin-top: .3rem; break-inside: avoid; }}
+    .hc-sec .hc-src {{ margin-top: .15rem; }}
     .hc-sec h3 {{ font-size: 10.5pt; margin-bottom: .15rem; padding-bottom: .15rem; border-color: #6d8b7f; }}
-    .hc-kicker {{ font-size: 7.5pt; color: #7a3a3a; }}
+    .hc-kicker {{ font-size: 7pt; margin: 0; line-height: 1.3; color: #7a3a3a; }}
     .hc-list li + li {{ border-color: #ddd; }}
-    .ck {{ padding: .12rem 0; gap: .45rem; line-height: 1.3; }}
+    .ck {{ padding: .07rem 0; gap: .45rem; line-height: 1.25; }}
+    .ck-t {{ line-height: 1.3; }}
     .ck .box {{ width: 10pt; height: 10pt; border: 1px solid #555; border-radius: 2px; background: #fff !important;
       -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
     .ck input:checked + .box::after {{ border-color: #000; width: 3pt; height: 6pt; }}
