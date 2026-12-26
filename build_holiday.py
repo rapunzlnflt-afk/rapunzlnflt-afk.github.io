@@ -85,7 +85,7 @@ SECTIONS = [
         ("nye-noise", "Plan for fireworks and noisemakers.",
          "Ask the sitter to keep pets indoors with soft music on, and to check on them."),
         ("nye-room", "Set up a quiet, escape-proof room.",
-         "An inside room with no windows works well. Add warm blankets, and show the sitter where it is."),
+         "Use a bedroom or another room your pet knows, with the windows shut. Add blankets, and show the sitter."),
         ("nye-tags", "Check ID tags and microchip info again.",
          "Tags on, and your current phone number on both, in case a scared pet bolts."),
         ("nye-doors", "Keep doors and gates shut during parties.",
