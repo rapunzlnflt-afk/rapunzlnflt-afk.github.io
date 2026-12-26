@@ -138,7 +138,10 @@ SECTION_SRC = {
         <p class="hc-src">From ASPCA guidance: <a href="{ASPCA_NYE}" target="_blank" rel="noopener">New Year's tips</a>,
           <a href="{ASPCA_FIREWORKS}" target="_blank" rel="noopener">fireworks noise and cleanup</a>,
           <a href="{ASPCA_ROOM}" target="_blank" rel="noopener">an escape-proof space</a>, and
-          <a href="{ASPCA_DOORS}" target="_blank" rel="noopener">doors, ID tags and microchips</a>.</p>''',
+          <a href="{ASPCA_DOORS}" target="_blank" rel="noopener">doors, ID tags and microchips</a>.</p>
+        <p class="hc-pf hc-hide-print"><strong>Pet owners:</strong> before New Year's Eve, add your pet's care details to Pawfolio Free and tap Send to a sitter.
+          They get the whole care sheet with tap-to-call numbers. No trial, no time limit.
+          <a href="{APP}">Open Pawfolio Free</a></p>''',
 }
 
 
@@ -266,6 +269,10 @@ PAGE = f'''<!DOCTYPE html>
   .hc-note {{ margin: .9rem 0 0; font-size: .88rem; color: var(--color-text-muted); }}
   .hc-src {{ margin: 1rem 0 0; font-size: .85rem; color: var(--color-text-muted); }}
   .hc-src a, .hc-note a {{ color: inherit; text-decoration: underline; text-underline-offset: 2px; }}
+
+  .hc-pf {{ margin: 1rem 0 0; padding: .85rem 1rem; border-radius: var(--radius-lg); background: var(--hc-soft);
+    font-size: .95rem; line-height: 1.5; color: var(--color-text); }}
+  .hc-pf a {{ display: inline-block; font-weight: 600; color: var(--hc-accent); text-decoration: underline; text-underline-offset: 3px; }}
 
   .hc-cards {{ display: grid; gap: 1rem; margin-top: 1.4rem; }}
   @media (min-width: 760px) {{ .hc-cards {{ grid-template-columns: 1fr 1fr; }} }}
