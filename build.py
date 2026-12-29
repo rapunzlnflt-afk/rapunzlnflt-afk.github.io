@@ -73,10 +73,10 @@ GO_LINKS = {
     "pawfolio-sitter-generator": ("Pawfolio", "https://cleartrackapps.com/pawfolio/?src=sitter-generator"),
     # Pinterest pin for the Pet Sitter Sheet Generator (Nov 2026). Pinterest rejects
     # the pplx.app address directly, so the pin links here and gets its own row.
-    "sitter-sheet-pin": ("the Pet Sitter Sheet Generator", "https://pawfolio-sitter-sheet.pplx.app/"),
+    "sitter-sheet-pin": ("the pet sitter sheet builder", "https://cleartrackapps.com/pet-sitter-sheet-builder/"),
     # Link from the Pet Sitter Instructions page to the generator (Nov 2026), so
     # visits from that page show up as their own Cloudflare row.
-    "sitter-sheet-instructions": ("the Pet Sitter Sheet Generator", "https://pawfolio-sitter-sheet.pplx.app/?src=sitter-instructions"),
+    "sitter-sheet-instructions": ("the pet sitter sheet builder", "https://cleartrackapps.com/pet-sitter-sheet-builder/?src=sitter-instructions"),
     # "Track these meds in Pawfolio Free" button at the top of the free pet medication
     # chart page (Dec 2026). Opens the free app; its own row in Cloudflare.
     "medchart-button": ("Pawfolio", "https://cleartrackapps.com/pet-care-planner/?ref=medchart"),

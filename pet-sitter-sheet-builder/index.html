@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your Own Pet Sitter Sheet – Free &amp; Printable</title>
+<meta name="description" content="Build your own pet sitter sheet for free. Choose the details each pet needs, from feeding and walks to meds and vet contacts, then print it or save it. No signup.">
+<link rel="canonical" href="https://cleartrackapps.com/pet-sitter-sheet-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CleartrackApps">
+<meta property="og:url" content="https://cleartrackapps.com/pet-sitter-sheet-builder/">
+<meta property="og:title" content="Build Your Own Pet Sitter Sheet">
+<meta property="og:description" content="Build your own pet sitter sheet for free. Choose the details each pet needs, from feeding and walks to meds and vet contacts, then print it or save it. No signup.">
+<meta property="og:image" content="https://cleartrackapps.com/assets/og-pawfolio.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="paw-64.png">
+<link href="https://api.fontshare.com/v2/css?f[]=erode@500,600,700&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-paw" src="paw.png" width="36" height="36" alt="">
+    <div>
+      <h1>Build Your Own Pet Sitter Sheet</h1>
+      <p class="sub">Pick the details your pets need. Print or save it for your sitter.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn ghost" data-action="example" type="button">Load example</button>
+    <button class="btn ghost" data-action="open-file" type="button">Open saved</button>
+    <button class="btn ghost" data-action="save-file" type="button">Save to file</button>
+    <button class="btn ghost" data-action="download" type="button">Download sheet</button>
+    <button class="btn primary" data-action="print" type="button">Print / PDF</button>
+  </div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="View">
+  <button role="tab" aria-selected="true" data-tab="build" type="button">Build</button>
+  <button role="tab" aria-selected="false" data-tab="preview" type="button">Preview sheet</button>
+</nav>
+
+<main class="layout" data-view="build">
+  <section class="builder" id="builder" aria-label="Sheet builder"></section>
+  <section class="preview" aria-label="Sheet preview">
+    <div class="preview-bar">
+      <span>Live preview</span>
+      <span class="hint">Use “Save to file” to keep your answers</span>
+    </div>
+    <div class="paper-wrap"><div id="sheet"></div></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <a href="../" aria-label="Cleartrack Apps home"><img src="../assets/logo.png?v=2" width="100" height="40" alt="Cleartrack Apps"></a>
+  <p>Free, with no signup. What you type isn’t uploaded.</p>
+  <p><a href="../pet-sitter-instructions/">Prefer a simple one-page sheet?</a></p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <p id="modalBody"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modalCancel" type="button">Cancel</button>
+      <button class="btn primary" id="modalOk" type="button">OK</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<!-- Cloudflare Web Analytics (skipped on devices opted out at /dont-count-me/) -->
+<script>(function(){try{if(localStorage.getItem("ct_notrack")==="1")return}catch(e){}if(navigator.webdriver||/HeadlessChrome|Lighthouse/.test(navigator.userAgent))return;var s=document.createElement("script");s.defer=true;s.id="cf-beacon";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "5673e14274004df9a11f87d759a6b624"}');(document.body||document.head).appendChild(s)})();</script>
+</body>
+</html>
