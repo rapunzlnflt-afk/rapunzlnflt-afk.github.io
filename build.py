@@ -76,6 +76,9 @@ GO_LINKS = {
     "sitter-sheet-pin": ("the pet sitter sheet builder", "https://cleartrackapps.com/pet-sitter-sheet-builder/"),
     # Link from the Pet Sitter Instructions page to the generator (Nov 2026), so
     # visits from that page show up as their own Cloudflare row.
+    # Pinterest pin "Build Your Own Pet Sitter Sheet" (Dec 2026). Its own slug so its
+    # visits count separately from the Nov 20 generator pin (/go/sitter-sheet-pin/).
+    "sitter-builder-pin": ("the pet sitter sheet builder", "https://cleartrackapps.com/pet-sitter-sheet-builder/?utm_source=pinterest&utm_campaign=sitter-builder&src=pin"),
     "sitter-sheet-instructions": ("the pet sitter sheet builder", "https://cleartrackapps.com/pet-sitter-sheet-builder/?src=sitter-instructions"),
     # "Track these meds in Pawfolio Free" button at the top of the free pet medication
     # chart page (Dec 2026). Opens the free app; its own row in Cloudflare.
