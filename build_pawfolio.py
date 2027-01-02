@@ -77,7 +77,7 @@ FAQ = [
      "directory, and printing and backups. Most people can run their household on that."),
     ("Can I upgrade now?",
      "Yes. Pawfolio Complete is $4.99 a month or $29.99 a year. Your license key arrives by "
-     "email: tap Open Pawfolio in the receipt, or open the app, tap any locked tab and enter "
+     "email: tap the button in that email, or open the app, tap any locked tab and enter "
      "the key. Everything described as free still needs no card."),
     ("Can my pet sitter see the doses?",
      "With Pawfolio Complete, yes. Send your sitter a link to the medications you choose. They "

@@ -8,3 +8,7 @@ Static single-page storefront. No build step required to serve — `index.html` 
 - `qa.py` — Playwright screenshots + overflow checks (dev only)
 
 All paths are relative, so it can be dropped into a GitHub Pages repo root as-is.
+
+## Checkout switch
+
+`checkout.json` picks the checkout: `lemonsqueezy` (now) or `stripe`. `python3 checkout.py` shows what's missing, `python3 checkout.py --apply` rebuilds the checkout pages, and `python3 test_checkout.py` checks both directions on a copy. Stripe is refused until all 10 live plans have a product, price and Payment Link. The apps link to `/go/<slug>/`, so they follow this switch without an update. Use `python3 build.py --go` for go pages: plain `build.py` overwrites hand edits in `index.html`.

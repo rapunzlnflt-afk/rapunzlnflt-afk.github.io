@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Generates index.html plus the /go/ click-tracking redirect pages for the
 CleartrackApps storefront. Static output, no runtime deps."""
-import pathlib, html
+import pathlib, html, sys
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "index.html"
 GO_DIR = ROOT / "go"
 
 from ct_beacon import CF_BEACON
+import checkout  # Lemon Squeezy or Stripe: see checkout.py
 
 # --- Outbound click tracking -------------------------------------------------
 # Every store link on the site points at /go/<slug>/ instead of straight at
@@ -23,7 +24,7 @@ from ct_beacon import CF_BEACON
 GO_LINKS = {
     # "pawfolio" is the Pawfolio Complete checkout (Lemon Squeezy subscription,
     # monthly or yearly). Launched Oct 2, 2026; replaced the one-time Gumroad product.
-    "pawfolio":                 ("secure checkout", "https://cleartrackapps.lemonsqueezy.com/checkout/buy/7c9c2303-cea0-4a31-9526-138981e4d0df"),
+    "pawfolio":                 ("secure checkout", checkout.dest("pawfolio")),
     "pawfolio-app":             ("Pawfolio", "https://cleartrackapps.com/pet-care-planner/?ref=site"),
     # The Etsy listing is deactivated (Sept 2026). Old pins and captions still
     # carry this link, so it now lands on the Pawfolio page rather than a dead
@@ -32,9 +33,9 @@ GO_LINKS = {
     # "medrecords-max" is the MedRecords Max checkout (Lemon Squeezy subscription,
     # monthly or yearly), launched Oct 15, 2026. "medrecords-app" opens MedRecords
     # Free; printed medication-tracker QR codes use it too.
-    "medrecords-max":           ("secure checkout", "https://cleartrackapps.lemonsqueezy.com/checkout/buy/ac094b3b-9ed8-4571-a7d7-a538aff71666"),
+    "medrecords-max":           ("secure checkout", checkout.dest("medrecords-max")),
     # MedRecords Care checkout (Care Monthly preselected; Care Yearly on the same page).
-    "medrecords-care":          ("secure checkout", "https://cleartrackapps.lemonsqueezy.com/checkout/buy/aed5235d-4f96-402a-b722-29dbd1dc6c53"),
+    "medrecords-care":          ("secure checkout", checkout.dest("medrecords-care")),
     "medrecords-app":           ("MedRecords", "https://cleartrackapps.com/medical-records-keeper/?ref=site"),
     # The one-time Gumroad product is archived (Oct 2026). Old links still
     # carry this address, so it lands on the MedRecords page.
@@ -44,18 +45,18 @@ GO_LINKS = {
     "medical-records-etsy":     ("MedRecords", "https://cleartrackapps.com/medrecords/?ref=etsy-legacy"),
     # Budget Tracker: one-time $29.99 Lemon Squeezy product (Nov 2026). Replaces
     # the Etsy listing; old pins using /go/budget-tracker/ now land on checkout.
-    "budget-tracker":           ("secure checkout", "https://cleartrackapps.lemonsqueezy.com/checkout/buy/1848a045-1796-469e-b94f-9794ce67aeb0"),
+    "budget-tracker":           ("secure checkout", checkout.dest("budget-tracker")),
     # Puzzle Pig: one-time $19.99 Lemon Squeezy product with license keys
     # (5 devices), Nov 2026. Replaces the Gumroad product.
-    "puzzle-pig":               ("secure checkout", "https://cleartrackapps.lemonsqueezy.com/checkout/buy/36bed46c-39ae-42e7-ae4a-8b67824589f8"),
+    "puzzle-pig":               ("secure checkout", checkout.dest("puzzle-pig")),
     # The Puzzle Pig Etsy listing is no longer offered (Nov 2026). Old pins and
     # captions still use /go/puzzle-pig-etsy/, so send them to site checkout.
-    "puzzle-pig-etsy":          ("secure checkout", "https://cleartrackapps.lemonsqueezy.com/checkout/buy/36bed46c-39ae-42e7-ae4a-8b67824589f8"),
+    "puzzle-pig-etsy":          ("secure checkout", checkout.dest("puzzle-pig-etsy")),
     # Cosmetic Surgery Planner: one-time $36.99 Lemon Squeezy product with
     # license keys (3 devices), Nov 2026. Replaces the Etsy listing.
-    "cosmetic-surgery-planner": ("secure checkout", "https://cleartrackapps.lemonsqueezy.com/checkout/buy/e232c3b3-cbca-4522-b41c-00c064ebc46b"),
+    "cosmetic-surgery-planner": ("secure checkout", checkout.dest("cosmetic-surgery-planner")),
     # Bootstraps: one-time $4.99 Lemon Squeezy product (Nov 2026).
-    "bootstraps":               ("secure checkout", "https://cleartrackapps.lemonsqueezy.com/checkout/buy/44efa96d-0b90-42a8-be25-29916f6e095e"),
+    "bootstraps":               ("secure checkout", checkout.dest("bootstraps")),
     # The Etsy shop has no active listings (all deactivated Nov 2026). Old pins
     # and posts still use /go/etsy-shop/, so send them to the apps on the site.
     "etsy-shop":                ("the CleartrackApps store", "https://cleartrackapps.com/?ref=etsy-legacy#apps"),
@@ -537,8 +538,10 @@ HTML = f'''<!DOCTYPE html>
 
 import chrome
 HTML = chrome.apply(HTML, "./", "&copy; 2026 CleartrackApps. Pawfolio&trade; and Puzzle Pig&trade; are trademarks of CleartrackApps.", toggle=True)
-OUT.write_text(HTML, encoding="utf-8")
-print(f"wrote {OUT} ({len(HTML)} bytes)")
+# index.html has hand edits this file doesn't know about: --go rebuilds only ./go/.
+if "--go" not in sys.argv:
+    OUT.write_text(HTML, encoding="utf-8")
+    print(f"wrote {OUT} ({len(HTML)} bytes)")
 
 
 # --- /go/ click-tracking redirect pages --------------------------------------
@@ -615,6 +618,23 @@ GO_TEMPLATE = '''<!doctype html>
 
 import json as _json
 
+# Stripe only: one Payment Link sells one plan, so subscriptions get a page with
+# a button for each plan instead of an automatic redirect.
+def plan_page(title, options):
+    page = GO_TEMPLATE.format(store="secure checkout", dest="", dest_js='""', beacon=CF_BEACON)
+    css = ("  .plan { display:block; margin:.7rem 0; padding:.9rem 1.2rem; border-radius:12px; background:#B84A0E; color:#fff; text-decoration:none; font-weight:600; }\n"
+           "  .plan + .plan { background:none; color:inherit; box-shadow:inset 0 0 0 1.5px currentColor; }\n</style>")
+    buttons = "".join(f'    <a class="plan" href="{html.escape(url, quote=True)}">{label}: {price}</a>\n' for price, label, url in options)
+    top, rest = page.split('<link rel="canonical"', 1)
+    top = top.replace("Opening secure checkout\u2026", html.escape(title))
+    rest = rest[rest.index("<style>"):].replace("</style>", css, 1)
+    head, body = rest.split('    <div class="spin"', 1)
+    beacon = body[body.index("  </div>\n" + CF_BEACON):]
+    beacon = beacon[:beacon.index("<script>\n  (function () {\n    var target")]
+    return (top + head + f'    <h1 style="font-size:1.3rem;margin:0 0 .4rem">{html.escape(title)}</h1>\n'
+            "    <p>Pick a plan. Cancel any time.</p>\n" + buttons
+            + '    <p class="fine">Secure checkout by Stripe. Tax is added where it applies.</p>\n' + beacon + "</body>\n</html>\n")
+
 GO_DIR.mkdir(exist_ok=True)
 for slug, (store, dest) in GO_LINKS.items():
     page = GO_TEMPLATE.format(
@@ -623,6 +643,9 @@ for slug, (store, dest) in GO_LINKS.items():
         dest_js=_json.dumps(dest),
         beacon=CF_BEACON,
     )
+    options = checkout.plans(slug) if slug in checkout.CHECKOUTS else None
+    if options:
+        page = plan_page(*options)
     d = GO_DIR / slug
     d.mkdir(exist_ok=True)
     (d / "index.html").write_text(page, encoding="utf-8")

@@ -102,8 +102,8 @@ FAQ = [
      "year. Your license key arrives by email. Open MedRecords, tap Get MedRecords Max in the menu, and "
      "paste the key. One key works on up to 3 devices."),
     ("I have MedRecords Max. How do I switch to Care?",
-     "Open the manage-subscription link in your MedRecords Max receipt email and pick a Care option. "
-     "You pay only the difference, and you keep the same key. Can't find the email? Email "
+     "Open the manage-subscription link in your MedRecords Max purchase email and pick a Care option. "
+     "You pay only the difference, and you keep the same key. No Care option there, or can't find the email? Email "
      "cleartrackapps@gmail.com and we'll switch it for you."),
     ("What happens if I cancel?",
      "Your records stay. Medical Records, vitals, visit notes and medical spending stay visible, printable and exportable. "
@@ -355,7 +355,7 @@ PAGE = f'''<!DOCTYPE html>
           </ul>
           <a class="btn btn-primary btn-lg js-care-cta" href="{BUY_CARE}">Get MedRecords Care</a>
           <a class="btn btn-ghost btn-lg" style="margin-top:.6rem" href="https://cleartrackapps.com/medical-records-demo/#/care" data-testid="link-care-demo">Try the Care demo</a>
-          <p class="plan-fine">One key works on 3 devices. Have Max? Switch to Care from your receipt email and keep your key.</p>
+          <p class="plan-fine">One key works on 3 devices. Have Max? Switch to Care from your purchase email and keep your key.</p>
         </div>
       </div>
     </div>
