@@ -23,6 +23,7 @@ DEMO = "https://cleartrackapps.com/beauty-planner-demo/"
 BUY = "https://cleartrackapps.com/go/cosmetic-surgery-planner/"
 PRICE = "$36.99"
 
+import checkout
 from ct_beacon import CF_BEACON
 
 TITLE = "Cosmetic Surgery Planner \u2014 plan the real cost and save toward it, privately"
@@ -67,7 +68,7 @@ FAQ = [
      "Your plan is in US dollars ($). The Travel Budget lets you log trip expenses in 11 currencies and has a "
      "currency converter. Rates are approximate."),
     ("What happens after I buy?",
-     "Your license key arrives in your receipt email. Open Cosmetic Surgery Planner, paste the key, and the "
+     checkout.KEY_FAQ + " Open Cosmetic Surgery Planner, paste the key, and the "
      "full app unlocks. There's no monthly fee and nothing else to buy."),
     ("Why is the price higher at checkout in the UK or EU?",
      "Cosmetic Surgery Planner is $36.99, and VAT is added on top for buyers in the UK and EU, as the law "
@@ -274,8 +275,8 @@ PAGE = f'''<!DOCTYPE html>
         <h2 class="pf-h2" id="price-h">One price, no subscription</h2>
         <p class="pf-sub">Buy it once and keep it. Every feature is included.</p>
         <ol class="bt-steps">
-          <li><span><strong>Buy once.</strong> Secure checkout by Lemon Squeezy.</span></li>
-          <li><span><strong>Get your key by email.</strong> It's in your receipt.</span></li>
+          <li><span><strong>Buy once.</strong> {checkout.SOLD_BY}</span></li>
+          <li><span><strong>Get your key by email.</strong> {checkout.KEY_STEP}</span></li>
           <li><span><strong>Paste it into the planner.</strong> The full app unlocks on up to 3 of your devices.</span></li>
         </ol>
       </div>

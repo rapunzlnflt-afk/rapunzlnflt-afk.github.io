@@ -35,11 +35,34 @@ CARE_YEAR = "$49.99"
 CARE_LFA = "$37.49"
 
 
-def checkout(url):
-    q = ("&" if "?" in url else "?") + f"checkout[discount_code]={DISCOUNT}"
-    if AFF_CODE:
+import checkout as co  # Lemon Squeezy or Stripe: see checkout.py
+
+
+def checkout(url, offer):
+    """On Stripe the code must exist as a promotion code, limited to the yearly plans."""
+    q = co.lfa(url, offer, DISCOUNT)
+    if AFF_CODE and not co.STRIPE:
         q += f"&aff={AFF_CODE}"
-    return url + q
+    return q
+
+
+# Lemon Squeezy's affiliate script goes away with Lemon Squeezy.
+AFFILIATE_JS = "" if co.STRIPE else f'''<script>
+  // Credit visits to the LFA affiliate even when listeners type plain /lfa.
+  // Runs before Lemon Squeezy's tracking script so the script sees ?aff=.
+  (function () {{
+    var AFF = "{AFF_CODE}";
+    if (!AFF) return;
+    var u = new URL(location.href);
+    if (!u.searchParams.get("aff")) {{
+      u.searchParams.set("aff", AFF);
+      history.replaceState(null, "", u.toString());
+    }}
+  }})();
+</script>
+<script>window.lemonSqueezyAffiliateConfig = {{ store: "cleartrackapps" }};</script>
+<script src="https://lmsqueezy.com/affiliate.js" defer></script>
+'''
 
 
 from ct_beacon import CF_BEACON
@@ -159,7 +182,7 @@ PAGE = f'''<!DOCTYPE html>
               <div class="lf-price-row"><span class="lf-now">{PRICE_LFA}</span><span class="lf-was">{PRICE_YEAR}</span><span>first year</span></div>
               <p class="lf-note">Then {PRICE_YEAR} a year. Cancel any time.</p>
               <div class="lf-btns">
-                <a class="btn btn-primary btn-lg js-buy" data-app="medrecords" href="{checkout(MED_CHECKOUT)}">Get 25% off MedRecords Max</a>
+                <a class="btn btn-primary btn-lg js-buy" data-app="medrecords" href="{checkout(MED_CHECKOUT, "max-yearly")}">Get 25% off MedRecords Max</a>
                 <a class="btn btn-ghost btn-lg js-free" data-app="medrecords" href="{MED_FREE}">Start MedRecords Free</a>
               </div>
               <div class="lf-alt">
@@ -168,7 +191,7 @@ PAGE = f'''<!DOCTYPE html>
                 <div class="lf-price-row"><span class="lf-now">{CARE_LFA}</span><span class="lf-was">{CARE_YEAR}</span><span>first year</span></div>
                 <p class="lf-note">Then {CARE_YEAR} a year. Cancel any time.</p>
                 <div class="lf-btns">
-                  <a class="btn btn-primary btn-lg js-buy" data-app="medrecords-care" href="{checkout(CARE_CHECKOUT)}">Get 25% off MedRecords Care</a>
+                  <a class="btn btn-primary btn-lg js-buy" data-app="medrecords-care" href="{checkout(CARE_CHECKOUT, "care-yearly")}">Get 25% off MedRecords Care</a>
                 </div>
               </div>
             </div>
@@ -192,7 +215,7 @@ PAGE = f'''<!DOCTYPE html>
               <div class="lf-price-row"><span class="lf-now">{PRICE_LFA}</span><span class="lf-was">{PRICE_YEAR}</span><span>first year</span></div>
               <p class="lf-note">Then {PRICE_YEAR} a year. Cancel any time.</p>
               <div class="lf-btns">
-                <a class="btn btn-primary btn-lg js-buy" data-app="pawfolio" href="{checkout(PAW_CHECKOUT)}">Get 25% off Pawfolio Complete</a>
+                <a class="btn btn-primary btn-lg js-buy" data-app="pawfolio" href="{checkout(PAW_CHECKOUT, "pawfolio-yearly")}">Get 25% off Pawfolio Complete</a>
                 <a class="btn btn-ghost btn-lg js-free" data-app="pawfolio" href="{PAW_FREE}">Start Pawfolio Free</a>
               </div>
             </div>
@@ -204,7 +227,7 @@ PAGE = f'''<!DOCTYPE html>
         <h2 id="lf-priv-h">Your information stays yours.</h2>
         <p>Your records live on your own phone, not on my servers. There's no account to create, no ads, and I never sell or share your information.</p>
         <p>If you turn on reminders or share doses with a caregiver or pet sitter, only the medication name, who it's for and the dose times are sent so the reminders work. Nothing else in your records leaves your phone.</p>
-        <p>Purchases go through Lemon Squeezy, my secure checkout, so I never see your card number.</p>
+        <p>{co.PRIVACY}</p>
       </section>
       <p class="lf-fine">The 25% discount applies to the first year of a yearly plan. Not sure yet? Start free; there's no card and no time limit, and you can upgrade later from this page. Questions? <a href="mailto:cleartrackapps@gmail.com">cleartrackapps@gmail.com</a></p>
     </div>
@@ -214,22 +237,7 @@ PAGE = f'''<!DOCTYPE html>
 
 <footer class="site-foot"></footer>
 
-<script>
-  // Credit visits to the LFA affiliate even when listeners type plain /lfa.
-  // Runs before Lemon Squeezy's tracking script so the script sees ?aff=.
-  (function () {{
-    var AFF = "{AFF_CODE}";
-    if (!AFF) return;
-    var u = new URL(location.href);
-    if (!u.searchParams.get("aff")) {{
-      u.searchParams.set("aff", AFF);
-      history.replaceState(null, "", u.toString());
-    }}
-  }})();
-</script>
-<script>window.lemonSqueezyAffiliateConfig = {{ store: "cleartrackapps" }};</script>
-<script src="https://lmsqueezy.com/affiliate.js" defer></script>
-<script src="../app.js?v=20261014g" defer></script>
+{AFFILIATE_JS}<script src="../app.js?v=20261014g" defer></script>
 <script>
 (function () {{
   function track(name, params) {{ if (typeof window.ctTrack === 'function') window.ctTrack(name, params || {{}}); }}

@@ -1,0 +1,29 @@
+{
+  "provider": "lemonsqueezy",
+  "stripe": {
+    "sandbox": {
+      "budget-tracker": { "product": null, "price": null, "link": null },
+      "bootstraps": { "product": null, "price": null, "link": null },
+      "puzzle-pig": { "product": null, "price": null, "link": null },
+      "cosmetic-surgery-planner": { "product": null, "price": null, "link": null },
+      "pawfolio-monthly": { "product": null, "price": null, "link": null },
+      "pawfolio-yearly": { "product": null, "price": null, "link": null },
+      "max-monthly": { "product": null, "price": null, "link": null },
+      "max-yearly": { "product": null, "price": null, "link": null },
+      "care-monthly": { "product": null, "price": null, "link": null },
+      "care-yearly": { "product": null, "price": null, "link": null }
+    },
+    "live": {
+      "budget-tracker": { "product": null, "price": null, "link": null },
+      "bootstraps": { "product": null, "price": null, "link": null },
+      "puzzle-pig": { "product": null, "price": null, "link": null },
+      "cosmetic-surgery-planner": { "product": null, "price": null, "link": null },
+      "pawfolio-monthly": { "product": null, "price": null, "link": null },
+      "pawfolio-yearly": { "product": null, "price": null, "link": null },
+      "max-monthly": { "product": null, "price": null, "link": null },
+      "max-yearly": { "product": null, "price": null, "link": null },
+      "care-monthly": { "product": null, "price": null, "link": null },
+      "care-yearly": { "product": null, "price": null, "link": null }
+    }
+  }
+}

@@ -19,6 +19,7 @@ DEMO = "https://cleartrackapps.com/budget-tracker-demo/"
 BUY = "https://cleartrackapps.com/go/budget-tracker/"
 PRICE = "$29.99"
 
+import checkout
 from ct_beacon import CF_BEACON
 
 TITLE = "Budget Tracker \u2014 your whole budget on your phone, with no bank login"
@@ -57,7 +58,7 @@ FAQ = [
      "No. You pick the currency symbol your amounts show in, from 10 options including $, &euro;, &pound;, "
      "A$ and C$. Amounts aren't converted between currencies."),
     ("What happens after I buy?",
-     "Your license key arrives in your receipt email. Open Budget Tracker, paste the key, and the full app "
+     checkout.KEY_FAQ + " Open Budget Tracker, paste the key, and the full app "
      "unlocks. There's no monthly fee and nothing else to buy."),
     ("Why is the price higher at checkout in the UK or EU?",
      "Budget Tracker is $29.99, and VAT is added on top for buyers in the UK and EU, as the law there "
@@ -268,8 +269,8 @@ PAGE = f'''<!DOCTYPE html>
         <h2 class="pf-h2" id="price-h">One price, no subscription</h2>
         <p class="pf-sub">Buy it once and keep it. Every feature is included.</p>
         <ol class="bt-steps">
-          <li><span><strong>Buy once.</strong> Secure checkout by Lemon Squeezy.</span></li>
-          <li><span><strong>Get your key by email.</strong> It's in your receipt.</span></li>
+          <li><span><strong>Buy once.</strong> {checkout.SOLD_BY}</span></li>
+          <li><span><strong>Get your key by email.</strong> {checkout.KEY_STEP}</span></li>
           <li><span><strong>Paste it into Budget Tracker.</strong> The full app unlocks on up to 3 of your devices.</span></li>
         </ol>
       </div>
